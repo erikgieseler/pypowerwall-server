@@ -347,28 +347,32 @@ class TestLogsPage:
         assert "PyPowerwall: v" in html
         assert "Logs page access token" in html
 
-    def test_gate_matches_console_token_wording(self, client: TestClient) -> None:
+    def test_gate_matches_setup_token_wording(self, client: TestClient) -> None:
         logs = client.get("/logs").text
-        console = client.get("/console").text
+        setup = client.get("/setup").text
         shared = (
-            "Authorization Token",
             "Remember my token on this device",
-            'title="Show token"',
-            "control-warning",
-            "control-section",
-            "control-field",
-            "control-token-row",
+            'class="control-remember"',
+            "<code>PW_CONTROL_SECRET</code>",
+            'class="field-row"',
+            '<button type="submit" class="btn btn-primary">Connect</button>',
+            "Docker: <code>docker logs pypowerwall-server</code>",
         )
         for marker in shared:
-            assert marker in console, marker
+            assert marker in setup, marker
             assert marker in logs, marker
-        assert 'class="field-row"' in logs
-        assert (
-            '<button type="submit" class="control-btn primary">Connect</button>' in logs
-        )
-        assert 'placeholder="Paste your admin token"' in logs
-        assert 'title="About the admin token"' in logs
+        assert "Setup API access" in setup
+        assert "Logs API access" in logs
+        assert "Control or setup token" in setup
+        assert "Control or logs token" in logs
+        assert "temporary setup token from the server startup log" in setup
+        assert "temporary logs token from the server startup log" in logs
+        assert "Setup wizard access token" in setup
+        assert "Logs page access token" in logs
+        assert 'title="About Control or logs token"' in logs
         assert 'id="logs-token-info-dialog"' in logs
+        assert "Paste your admin token" not in logs
+        assert "Authorization Token" not in logs
         assert "Remember this token" not in logs
 
     def test_console_history_and_setup_link_logs(self, client: TestClient) -> None:
