@@ -424,6 +424,11 @@ The `track_requests` middleware in `app/main.py` does double duty: request stati
 | `app/core/setup.py` | Setup token, config persistence, default path and diagnostics |
 | `app/models/setup.py` | Setup request/response models |
 | `app/static/setup.html` | Setup wizard page |
+| `app/api/logs.py` | Admin-token-protected in-memory server log viewer API (`GET /api/logs`) |
+| `app/core/log_buffer.py` | Bounded in-memory log ring buffer and logging handler for `/logs` |
+| `app/static/logs.html` | Logs page (`/logs`) - admin-token gate and incremental log viewer |
+| `app/static/js/logs.js` | Logs page polling, filtering and textContent-only rendering |
+| `app/static/css/logs.css` | Logs page styles aligned with the Console, History and Setup pages |
 | `app/models/gateway.py` | Pydantic models |
 | `app/utils/transform.py` | Static file serving and JS injection into HTML |
 | `app/utils/stats_tracker.py` | Request statistics |
