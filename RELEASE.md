@@ -8,11 +8,24 @@
 - **Server log viewer** - an admin-token-protected `/logs` page linked from the
   Console/History header. Shows recent app, uvicorn and pypowerwall log records
   from a bounded per-process in-memory buffer (latest 1000), with minimum-level
-  filter, multi-term text search (AND; quoted phrases), pause, autoscroll and
-  incremental refresh. Logs still go to the normal container output; the
-  viewer resets on restart and each worker has its own buffer. Requires
-  `PW_CONTROL_SECRET` or the per-process bootstrap token printed in the
-  startup log.
+  filter, boolean text search with highlighted matches (implicit AND plus
+  uppercase AND/OR/NOT, parentheses and quoted phrases; invalid filters keep the
+  previous view and show an error; reset button), a Filter builder dialog
+  (All/Any include terms, optional excludes, live preview, prefill for simple
+  filters), pause, autoscroll with a new-entry jump button when autoscroll is
+  off, copy/download of the filtered view and clear-view controls. Filters reset
+  on logout; clearing the view is local only (the server buffer is unchanged,
+  and a cursor boundary keeps cleared entries from reappearing after a pause or
+  reconnect while still showing entries logged after the clear). Logout also
+  locks other open Logs tabs for the same site, including after navigation or
+  back/forward restore; stale storage events and rejected requests from an older
+  login cannot remove a newer remembered token or cancel a newer login, and
+  non-logout session saves/forgets do not lock active tabs. Token saves/cleanup
+  are serialized across tabs with the Web Locks API when available, with a
+  localStorage lease fallback. Logs still go to the normal container output;
+  the viewer resets on restart and each worker has its own buffer. Requires
+  `PW_CONTROL_SECRET` or the per-process bootstrap token printed in the startup
+  log.
 
 **Fixed:**
 - **History recovers from a damaged database** - when a power cut or failing disk
